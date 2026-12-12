@@ -312,6 +312,7 @@ public class ChatWindow {
                 PeerInfo selected = onlineListView.getSelectionModel().getSelectedItem();
                 if (selected != null) {
                     showAddFriendDialog(selected);
+                    
                 }
             }
         });
@@ -1761,7 +1762,10 @@ public class ChatWindow {
 
     private void sendMessage() {
         String content = messageInput.getText().trim();
-        if (content.isEmpty() || currentConversation == null) return;
+        if (content.isEmpty() || currentConversation == null) {
+        	showAlert("Error", "Tin nhan trong ");
+        	return;
+        }
 
         // Clear input immediately after validation
         messageInput.clear();
@@ -1826,6 +1830,7 @@ public class ChatWindow {
                     .filter(p -> !p.getUserId().equals(currentUserId))
                     .toList();
                 onlineListView.getItems().setAll(onlinePeers);
+               // showAlert("Thong bao", "co nguoi moi tham gia vao");
             } catch (Exception e) {
                 // Ignore errors during shutdown
                 if (!isShuttingDown) {

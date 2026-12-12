@@ -107,6 +107,7 @@ public class ChatController {
     public boolean isUserOnline(Integer userId) {
         PeerInfo peer = PeerDiscoveryService.getInstance().getPeer(userId);
         return peer != null;
+        
     }
 
     // ===== CONVERSATION MANAGEMENT =====
@@ -157,6 +158,7 @@ public class ChatController {
     public void sendMessageWithClientId(Integer conversationId, String content,  String clientMessageId, MessageCallback callback) {
         if (content == null || content.trim().isEmpty()) {
             if (callback != null) callback.onError("Cannot send empty message");
+            System.out.println("Tin nhan trong ko the gui");
             return;
         }
         

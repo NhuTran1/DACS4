@@ -29,40 +29,29 @@ public class SmartReplyController {
     }
 
     
-    /**
-     * Generate suggestions for a received message
-     * 
-     * @param message The incoming message
-     * @return List of suggested replies
-     */
+    
     public List<String> generateSuggestions(Message message) {
         if (message == null || message.getContent() == null) {
             return new ArrayList<>();
         }
         
-        // Don't generate suggestions for own messages
+        
         if (message.getSender().getId().equals(currentUserId)) {
             return new ArrayList<>();
         }
         
-        // Only generate for text messages
+        
         if (message.getMessageType() != Message.MessageType.TEXT) {
             return new ArrayList<>();
         }
         
         String content = message.getContent();
         
-        // Generate basic suggestions
+   
         return smartReplyService.generateSuggestions(content);
     }
     
-    /**
-     * Generate contextual suggestions based on conversation history
-     * 
-     * @param conversationId The conversation ID
-     * @param lastMessage The most recent message
-     * @return List of contextual suggestions
-     */
+    
     public List<String> generateContextualSuggestions(Integer conversationId, Message lastMessage) {
         if (lastMessage == null) {
             return new ArrayList<>();

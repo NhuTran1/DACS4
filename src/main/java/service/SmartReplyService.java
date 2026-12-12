@@ -133,20 +133,11 @@ public class SmartReplyService {
             "Để mình kiểm tra file nhé"
         ));
     }
-    
-    /**
-     * Add a pattern with its reply suggestions
-     */
+   
     private void addPattern(String regex, List<String> replies) {
         replyPatterns.put(Pattern.compile(regex), replies);
     }
     
-    /**
-     * Generate smart reply suggestions for a message
-     * 
-     * @param message The incoming message text
-     * @return List of suggested replies (2-3 suggestions)
-     */
     public List<String> generateSuggestions(String message) {
         if (message == null || message.trim().isEmpty()) {
             return Collections.emptyList();

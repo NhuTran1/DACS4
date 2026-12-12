@@ -568,6 +568,9 @@ public class P2PManager implements PeerConnection.P2PMessageHandler {
                 if (eventListener != null) {
                     eventListener.onFileComplete(fileId, file, isUpload);
                 }
+                if(isUpload) {
+                	System.out.println("✅ File gửi thành công: " + file.getName() + " (ID: " + fileId + ")");
+                }
             }
 
             @Override
